@@ -1,5 +1,6 @@
 package tn.esprit.naamaselmi4cce11.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -23,6 +24,8 @@ public class Equipement {
     private Long idEquipement;
 
     private String libelle;
+
+    @JsonIgnore
     @ManyToMany (mappedBy = "equipements", fetch = FetchType.LAZY)
     private Set<Vehicule> vehicules = new HashSet<>() ;
 

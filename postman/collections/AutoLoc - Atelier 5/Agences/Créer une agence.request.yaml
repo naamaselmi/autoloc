@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/agences"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nom":"Agence Test","ville":"Tunis","adresse":"Centre ville","telephone":"71000000"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Agence créée (201)', function () { pm.response.to.have.status(201); });
+      pm.collectionVariables.set('agenceId', pm.response.json().idAgence);
+    language: text/javascript
+order: 1000

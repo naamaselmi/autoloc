@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/vehicules"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"immatriculation":"AT-5000","marque":"Renault","modele":"Clio","categorie":"CITADINE","tarifJournalier":80.00,"statut":"DISPONIBLE","agence":{"idAgence":"{{agenceId}}"}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Véhicule créé (201)', function () { pm.response.to.have.status(201); });
+      pm.collectionVariables.set('vehiculeId', pm.response.json().idVehicule);
+    language: text/javascript
+order: 1000

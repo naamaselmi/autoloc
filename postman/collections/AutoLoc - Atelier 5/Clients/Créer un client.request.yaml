@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/clients"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nom":"Client","prenom":"Test","email":"client.test@example.com","telephone":"22000000","numPermis":"P-TEST-01","dateInscription":"2026-10-20"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Client créé (201)', function () { pm.response.to.have.status(201); });
+      pm.collectionVariables.set('clientId', pm.response.json().idClient);
+    language: text/javascript
+order: 1000

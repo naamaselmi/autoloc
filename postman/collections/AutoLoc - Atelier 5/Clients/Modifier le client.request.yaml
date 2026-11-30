@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/clients/{{clientId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nom":"Client","prenom":"Test Modifié","email":"client.test@example.com","telephone":"22000000","numPermis":"P-TEST-01","dateInscription":"2026-10-20"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Client modifié (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

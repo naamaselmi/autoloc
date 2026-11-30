@@ -2,6 +2,10 @@
 workspace:
   id: 20f5f562-72a7-4c32-8595-903964240af1
 
+cloudResources:
+  collections:
+    ../postman/collections/AutoLoc - Atelier 5: ef1d45a3-2506-4ef6-b498-e1afed735a48
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:

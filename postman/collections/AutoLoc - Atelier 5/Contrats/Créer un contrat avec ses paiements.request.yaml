@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/api/contrats"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"dateSignature":"2026-11-02","montantTotal":480.00,"valide":true,"paiements":[{"montant":150.00,"datePaiement":"2026-11-02","modePaiement":"CARTE"},{"montant":330.00,"datePaiement":"2026-11-06","modePaiement":"VIREMENT"}]}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Contrat créé (201)', function () { pm.response.to.have.status(201); });
+      const contrat = pm.response.json();
+      pm.collectionVariables.set('contratId', contrat.idContrat);
+      if (contrat.paiements && contrat.paiements.length > 0) pm.collectionVariables.set('paiementId', contrat.paiements[0].idPaiement);
+    language: text/javascript
+order: 1000

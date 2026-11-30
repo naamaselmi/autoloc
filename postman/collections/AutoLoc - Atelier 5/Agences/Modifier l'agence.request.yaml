@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/agences/{{agenceId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nom":"Agence Test Modifiée","ville":"Tunis","adresse":"Centre ville","telephone":"71000000"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Agence modifiée (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

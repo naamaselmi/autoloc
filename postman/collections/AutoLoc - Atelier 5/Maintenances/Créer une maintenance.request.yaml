@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/maintenances"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"dateDebut":"2026-11-10","dateFin":"2026-11-11","description":"Révision périodique","vehicule":{"idVehicule":"{{vehiculeId}}"}}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Maintenance créée (201)', function () { pm.response.to.have.status(201); });
+      pm.collectionVariables.set('maintenanceId', pm.response.json().idMaintenance);
+    language: text/javascript
+order: 1000

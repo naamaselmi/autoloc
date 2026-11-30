@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/equipements/{{equipementId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"libelle":"GPS avec support"}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Équipement modifié (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

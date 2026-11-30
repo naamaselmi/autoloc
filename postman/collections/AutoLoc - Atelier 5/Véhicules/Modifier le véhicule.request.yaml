@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/vehicules/{{vehiculeId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"immatriculation":"AT-5000","marque":"Renault","modele":"Clio","categorie":"CITADINE","tarifJournalier":85.00,"statut":"DISPONIBLE","agence":{"idAgence":"{{agenceId}}"}}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Véhicule modifié (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/employes/{{employeId}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: '{"nom":"Test","prenom":"Agent Modifié","role":"MANAGER","agence":{"idAgence":"{{agenceId}}"}}'
+scripts:
+  - type: afterResponse
+    code: pm.test('Employé modifié (200)', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 4000

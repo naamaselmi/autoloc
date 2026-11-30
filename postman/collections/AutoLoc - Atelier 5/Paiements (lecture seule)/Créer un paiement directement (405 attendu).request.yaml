@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/paiements"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{}"
+scripts:
+  - type: afterResponse
+    code: pm.test('Paiement en lecture seule (405)', function () { pm.response.to.have.status(405); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,13 @@
+$kind: collection
+description: Tests des routes REST Atelier 5. Exécuter de haut en bas sur une base locale de démonstration.
+variables:
+  baseUrl: http://localhost:8081
+  agenceId: ""
+  vehiculeId: ""
+  employeId: ""
+  equipementId: ""
+  clientId: ""
+  reservationId: ""
+  contratId: ""
+  paiementId: ""
+  maintenanceId: ""
